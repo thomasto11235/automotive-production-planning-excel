@@ -1,0 +1,14 @@
+# Excel lock and temporary files
+~$*.xlsx
+~$*.xlsm
+~$*.xls
+*.tmp
+*.bak
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local agent skills (installed at project scope; keep portfolio repo clean)
+.agents/

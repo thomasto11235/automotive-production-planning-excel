@@ -1,0 +1,32 @@
+Attribute VB_Name = "Module4"
+Sub FillAllRows4()
+
+    Dim ws As Worksheet
+    Set ws = ActiveSheet
+
+    Dim lastCol As Long
+    lastCol = ws.Cells(3, ws.Columns.Count).End(xlToLeft).Column
+
+    Dim lastRow As Long
+    lastRow = ws.Cells(ws.Rows.Count, "B").End(xlUp).Row
+
+    Call FillOneRow(ws, 5, lastCol, lastRow)   ' Scheduled Receipts
+
+End Sub
+
+Sub FillOneRow(ws As Worksheet, sourceRow As Long, lastCol As Long, lastRow As Long)
+
+    Dim sourceRange As Range
+    Set sourceRange = ws.Range(ws.Cells(sourceRow, "G"), ws.Cells(sourceRow, lastCol))
+
+    ws.Cells(sourceRow, "G").Copy
+    sourceRange.PasteSpecial xlPasteFormulas
+
+    Dim i As Long
+    For i = sourceRow + 6 To lastRow Step 6
+        sourceRange.Copy ws.Cells(i, "G")
+    Next i
+
+    Application.CutCopyMode = False
+
+End Sub

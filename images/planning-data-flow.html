@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manufacturing Planning Pipeline · Data Flow</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --paper: #f8fafc; --paper-2: #edf2f7; --ink: #1b365d; --muted: #4a5568;
+      --soft: #526074; --rule: rgba(27,54,93,0.14); --accent: #9b2c2c;
+      --accent-tint: rgba(155,44,44,0.07); --link: #2b6cb0;
+      --sans: 'Geist', system-ui, sans-serif; --serif: 'Instrument Serif', serif;
+      --mono: 'Geist Mono', ui-monospace, monospace;
+    }
+    body {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      padding: 3rem 2rem; background: var(--paper); color: var(--ink); font-family: var(--sans);
+    }
+    .frame { width: 100%; max-width: 1200px; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow {
+      margin-bottom: 0.5rem; color: var(--muted);
+      font: 500 0.66rem var(--mono); letter-spacing: 0.18em; text-transform: uppercase;
+    }
+    h1 {
+      margin-bottom: 1.5rem; color: var(--ink);
+      font: 400 clamp(1.5rem, 2.4vw + 0.75rem, 2rem)/1.15 var(--serif); letter-spacing: -0.02em;
+    }
+    svg { display: block; width: 100%; min-width: 728px; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+    .step-number, .step-label, .lane-label, .role-text, .chip-text, .legend-label {
+      font-family: var(--mono); text-anchor: middle;
+    }
+    .step-number { fill: var(--ink); font-size: 7px; font-weight: 600; }
+    .step-label { fill: var(--muted); font-size: 7px; font-weight: 500; letter-spacing: 0.12em; }
+    .lane-label { fill: var(--muted); font-size: 8px; font-weight: 500; letter-spacing: 0.14em; }
+    .role-text { fill: var(--ink); font-size: 6px; font-weight: 600; }
+    .node-title { fill: var(--ink); font: 600 9px var(--sans); text-anchor: middle; }
+    .node-sub { fill: var(--muted); font: 400 6.5px var(--mono); text-anchor: middle; }
+    .node-tool { fill: var(--soft); font: 400 6.5px var(--mono); text-anchor: middle; }
+    .chip-text { fill: #ffffff; font-size: 5px; font-weight: 700; }
+    .focal-text { fill: var(--accent); }
+    .legend-label { fill: var(--muted); font-size: 7px; font-weight: 500; letter-spacing: 0.12em; text-anchor: end; }
+    .legend-text { fill: var(--muted); font: 400 7px var(--sans); }
+  </style>
+</head>
+<body>
+  <main class="frame">
+    <p class="eyebrow">Data flow · Automotive Manufacturing Planning</p>
+    <h1>From raw case inputs to 64-item MRP execution</h1>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 728 436" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="planning-data-flow-title planning-data-flow-desc">
+        <title id="planning-data-flow-title">Automotive manufacturing planning data flow</title>
+        <desc id="planning-data-flow-desc">Raw case inputs flow through Aggregate Planning, a focal 60/40 disaggregated Master Production Schedule, Rough-Cut Capacity Planning, and a VBA-assisted 64-item MRP BOM explosion.</desc>
+        <defs>
+          <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+            <circle cx="11" cy="11" r="0.8" fill="rgba(27,54,93,0.10)"/>
+          </pattern>
+          <marker id="arr-muted" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+            <path d="M0 0 L6 3 L0 6 Z" fill="#4a5568"/>
+          </marker>
+          <marker id="arr-accent" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+            <path d="M0 0 L6 3 L0 6 Z" fill="#9b2c2c"/>
+          </marker>
+          <marker id="arr-link" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+            <path d="M0 0 L6 3 L0 6 Z" fill="#2b6cb0"/>
+          </marker>
+        </defs>
+
+        <!-- Background & alternating lane bands -->
+        <rect width="728" height="436" fill="#f8fafc"/>
+        <rect width="728" height="436" fill="url(#dots)"/>
+        <rect x="0" y="36" width="728" height="80" fill="rgba(27,54,93,0.02)"/>
+        <rect x="0" y="196" width="728" height="80" fill="rgba(27,54,93,0.02)"/>
+
+        <!-- Header and lane dividers -->
+        <line x1="0" y1="36" x2="728" y2="36" stroke="rgba(27,54,93,0.14)" stroke-width="0.8"/>
+        <line x1="0" y1="116" x2="728" y2="116" stroke="rgba(27,54,93,0.14)" stroke-width="0.8"/>
+        <line x1="0" y1="196" x2="728" y2="196" stroke="rgba(27,54,93,0.14)" stroke-width="0.8"/>
+        <line x1="0" y1="276" x2="728" y2="276" stroke="rgba(27,54,93,0.14)" stroke-width="0.8"/>
+        <line x1="0" y1="356" x2="728" y2="356" stroke="rgba(27,54,93,0.14)" stroke-width="0.8"/>
+        <line x1="140" y1="36" x2="140" y2="356" stroke="rgba(27,54,93,0.14)" stroke-width="0.8"/>
+
+        <!-- Pipeline step headers -->
+        <g aria-label="Pipeline steps">
+          <rect x="180" y="6" width="32" height="16" rx="8" fill="rgba(27,54,93,0.12)"/><text x="196" y="14" dominant-baseline="central" class="step-number">01</text><text x="196" y="30" class="step-label">INPUTS</text>
+          <rect x="292" y="6" width="32" height="16" rx="8" fill="rgba(27,54,93,0.12)"/><text x="308" y="14" dominant-baseline="central" class="step-number">02</text><text x="308" y="30" class="step-label">OPTIMIZE</text>
+          <rect x="404" y="6" width="32" height="16" rx="8" fill="rgba(155,44,44,0.18)"/><text x="420" y="14" dominant-baseline="central" class="step-number focal-text">03</text><text x="420" y="30" class="step-label focal-text">SCHEDULE</text>
+          <rect x="516" y="6" width="32" height="16" rx="8" fill="rgba(27,54,93,0.12)"/><text x="532" y="14" dominant-baseline="central" class="step-number">04</text><text x="532" y="30" class="step-label">VALIDATE</text>
+          <rect x="628" y="6" width="32" height="16" rx="8" fill="rgba(27,54,93,0.12)"/><text x="644" y="14" dominant-baseline="central" class="step-number">05</text><text x="644" y="30" class="step-label">EXPLODE</text>
+        </g>
+
+        <!-- Planning tier lane labels -->
+        <g aria-label="Planning tiers">
+          <text x="70" y="72" class="lane-label">CASE</text><text x="70" y="84" class="lane-label">INPUTS</text>
+          <text x="70" y="152" class="lane-label">AGGREGATE</text><text x="70" y="164" class="lane-label">PLANNING</text>
+          <text x="70" y="232" class="lane-label">MASTER</text><text x="70" y="244" class="lane-label">SCHEDULE</text>
+          <text x="70" y="312" class="lane-label">MATERIAL</text><text x="70" y="324" class="lane-label">EXECUTION</text>
+        </g>
+
+        <!-- Connectors emitted before all nodes (orthogonal single-bend r=8) -->
+        <path d="M246 76 H300 Q308 76 308 84 V124" fill="none" stroke="#4a5568" stroke-width="1" marker-end="url(#arr-muted)"/>
+        <path d="M358 156 H412 Q420 156 420 164 V204" fill="none" stroke="#9b2c2c" stroke-width="1.2" marker-end="url(#arr-accent)"/>
+        <path d="M470 236 H482" fill="none" stroke="#4a5568" stroke-width="1" marker-end="url(#arr-muted)"/>
+        <path d="M582 236 H636 Q644 236 644 244 V284" fill="none" stroke="#2b6cb0" stroke-width="1" marker-end="url(#arr-link)"/>
+        <path d="M582 316 H594" fill="none" stroke="#4a5568" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arr-muted)"/>
+
+        <!-- Single focal arrow label with opaque mask and 8px vertical gap above y=156 -->
+        <rect x="364" y="136" width="52" height="12" rx="2" fill="#f8fafc"/>
+        <text x="390" y="145" fill="#9b2c2c" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">60/40 MIX</text>
+
+        <!-- Node 1: Case Inputs -> Raw Case Inputs -->
+        <rect x="146" y="44" width="100" height="64" rx="6" fill="#f8fafc" stroke="rgba(27,54,93,0.28)"/>
+        <rect x="150" y="48" width="18" height="10" rx="3" fill="rgba(27,54,93,0.12)"/><text x="159" y="55" class="role-text">DAT</text>
+        <text x="196" y="68" class="node-title">Raw Case Inputs</text>
+        <text x="196" y="80" class="node-sub">7 tabs · 4 SKUs</text>
+        <text x="196" y="92" class="node-tool">raw-case-inputs.xlsx</text>
+        <rect x="226" y="98" width="16" height="8" rx="3" fill="#5e7a9b"/><text x="234" y="104" class="chip-text">DB</text>
+
+        <!-- Node 2: Aggregate Planning -> 01 Aggregate Plan -->
+        <rect x="258" y="124" width="100" height="64" rx="6" fill="#f8fafc" stroke="rgba(27,54,93,0.28)"/>
+        <rect x="262" y="128" width="18" height="10" rx="3" fill="rgba(27,54,93,0.12)"/><text x="271" y="135" class="role-text">APP</text>
+        <text x="308" y="148" class="node-title">Aggregate Plan</text>
+        <text x="308" y="160" class="node-sub">Flex LP · $515k</text>
+        <text x="308" y="172" class="node-tool">01-aggregate-plan</text>
+        <rect x="262" y="178" width="16" height="8" rx="3" fill="#5e7a9b"/><text x="270" y="184" class="chip-text">DB</text>
+        <rect x="338" y="178" width="16" height="8" rx="3" fill="#b8915a"/><text x="346" y="184" class="chip-text">TB</text>
+
+        <!-- Node 3: Master Schedule -> 02 Master Schedule (FOCAL) -->
+        <rect x="370" y="204" width="100" height="64" rx="6" fill="#f8fafc"/>
+        <rect x="370" y="204" width="100" height="64" rx="6" fill="rgba(155,44,44,0.07)" stroke="#9b2c2c" stroke-width="1.2"/>
+        <rect x="374" y="208" width="18" height="10" rx="3" fill="rgba(155,44,44,0.18)"/><text x="383" y="215" class="role-text focal-text">MPS</text>
+        <text x="420" y="228" class="node-title">Master Schedule</text>
+        <text x="420" y="240" class="node-sub">4 SKUs · Nov build</text>
+        <text x="420" y="252" class="node-tool">02-mps · L4L · ATP</text>
+        <rect x="374" y="258" width="16" height="8" rx="3" fill="#b8915a"/><text x="382" y="264" class="chip-text">TB</text>
+        <rect x="450" y="258" width="16" height="8" rx="3" fill="#b8915a"/><text x="458" y="264" class="chip-text">TB</text>
+
+        <!-- Node 4: Master Schedule -> 03 Rough-Cut Plan -->
+        <rect x="482" y="204" width="100" height="64" rx="6" fill="#f8fafc" stroke="rgba(27,54,93,0.28)"/>
+        <rect x="486" y="208" width="18" height="10" rx="3" fill="rgba(27,54,93,0.12)"/><text x="495" y="215" class="role-text">MPS</text>
+        <text x="532" y="228" class="node-title">Rough-Cut Plan</text>
+        <text x="532" y="240" class="node-sub">6 WC · bottlenecks</text>
+        <text x="532" y="252" class="node-tool">03-rccp · 6 OT days</text>
+        <rect x="486" y="258" width="16" height="8" rx="3" fill="#b8915a"/><text x="494" y="264" class="chip-text">TB</text>
+        <rect x="562" y="258" width="16" height="8" rx="3" fill="#9c6b50"/><text x="570" y="264" class="chip-text">FL</text>
+
+        <!-- Node 5: Material Execution -> VBA Fill Macros -->
+        <rect x="482" y="284" width="100" height="64" rx="6" fill="#f8fafc" stroke="rgba(27,54,93,0.28)"/>
+        <rect x="486" y="288" width="18" height="10" rx="3" fill="rgba(27,54,93,0.12)"/><text x="495" y="295" class="role-text">MRP</text>
+        <text x="532" y="308" class="node-title">VBA Fill Macros</text>
+        <text x="532" y="320" class="node-sub">4 row-fill scripts</text>
+        <text x="532" y="332" class="node-tool">vba/Module1..4.bas</text>
+        <rect x="562" y="338" width="16" height="8" rx="3" fill="#9c6b50"/><text x="570" y="344" class="chip-text">FL</text>
+
+        <!-- Node 6: Material Execution -> 04 Material Plan -->
+        <rect x="594" y="284" width="100" height="64" rx="6" fill="#f8fafc" stroke="rgba(27,54,93,0.28)"/>
+        <rect x="598" y="288" width="18" height="10" rx="3" fill="rgba(27,54,93,0.12)"/><text x="607" y="295" class="role-text">MRP</text>
+        <text x="644" y="308" class="node-title">Material Plan</text>
+        <text x="644" y="320" class="node-sub">64-item 3-lvl BOM</text>
+        <text x="644" y="332" class="node-tool">04-mrp · MOQ · PAB</text>
+        <rect x="598" y="338" width="16" height="8" rx="3" fill="#b8915a"/><text x="606" y="344" class="chip-text">TB</text>
+        <rect x="674" y="338" width="16" height="8" rx="3" fill="#9c6b50"/><text x="682" y="344" class="chip-text">FL</text>
+
+        <!-- Legend: 3 horizontal strips (y=356..436) -->
+        <text x="164" y="374" class="legend-label">STEPS</text>
+        <rect x="180" y="366" width="24" height="12" rx="6" fill="rgba(27,54,93,0.12)"/><text x="192" y="372" dominant-baseline="central" class="step-number">01</text><text x="210" y="374" class="legend-text">Inputs</text>
+        <rect x="264" y="366" width="24" height="12" rx="6" fill="rgba(27,54,93,0.12)"/><text x="276" y="372" dominant-baseline="central" class="step-number">02</text><text x="294" y="374" class="legend-text">Optimize</text>
+        <rect x="364" y="366" width="24" height="12" rx="6" fill="rgba(155,44,44,0.18)"/><text x="376" y="372" dominant-baseline="central" class="step-number focal-text">03</text><text x="394" y="374" class="legend-text">Schedule</text>
+        <rect x="468" y="366" width="24" height="12" rx="6" fill="rgba(27,54,93,0.12)"/><text x="480" y="372" dominant-baseline="central" class="step-number">04</text><text x="498" y="374" class="legend-text">Validate</text>
+        <rect x="568" y="366" width="24" height="12" rx="6" fill="rgba(27,54,93,0.12)"/><text x="580" y="372" dominant-baseline="central" class="step-number">05</text><text x="598" y="374" class="legend-text">Explode</text>
+
+        <text x="164" y="395" class="legend-label">DATA TYPE</text>
+        <rect x="180" y="388" width="16" height="8" rx="3" fill="#5e7a9b"/><text x="188" y="394" class="chip-text">DB</text><text x="202" y="395" class="legend-text">Raw workbook</text>
+        <rect x="284" y="388" width="16" height="8" rx="3" fill="#b8915a"/><text x="292" y="394" class="chip-text">TB</text><text x="306" y="395" class="legend-text">Planning table</text>
+        <rect x="388" y="388" width="16" height="8" rx="3" fill="#9c6b50"/><text x="396" y="394" class="chip-text">FL</text><text x="410" y="395" class="legend-text">Report / macro</text>
+        <text x="492" y="395" class="legend-text">left chip = input · right chip = output</text>
+
+        <text x="164" y="417" class="legend-label">FLOW</text>
+        <line x1="180" y1="414" x2="204" y2="414" stroke="#4a5568" marker-end="url(#arr-muted)"/><text x="212" y="417" class="legend-text">Standard handoff</text>
+        <line x1="312" y1="414" x2="336" y2="414" stroke="#9b2c2c" stroke-width="1.2" marker-end="url(#arr-accent)"/><text x="344" y="417" class="legend-text">Focal disaggregation</text>
+        <line x1="452" y1="414" x2="476" y2="414" stroke="#2b6cb0" marker-end="url(#arr-link)"/><text x="484" y="417" class="legend-text">Validated schedule</text>
+        <line x1="584" y1="414" x2="608" y2="414" stroke="#4a5568" stroke-dasharray="4,3" marker-end="url(#arr-muted)"/><text x="616" y="417" class="legend-text">Macro helper</text>
+      </svg>
+    </div>
+  </main>
+</body>
+</html>
