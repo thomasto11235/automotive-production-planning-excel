@@ -33,8 +33,6 @@ Production planning and material scheduling model built in Microsoft Excel for a
 └── images/                                 # Planning flow diagram (HTML + PNG) and workbook previews
 ```
 
-All workbooks in `models/` are self-contained (zero external file links or `#REF!` errors) and follow one tab color convention: Navy for primary outputs/summaries, Steel Blue for intermediate calculations, and Slate Gray for reference inputs.
-
 ## Model Flow and Key Results
 
 ![Automotive Manufacturing Planning Data Flow](images/planning-data-flow.png)
