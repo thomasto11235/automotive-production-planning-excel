@@ -1,0 +1,5 @@
+# Exclude generated diagram HTML from GitHub language statistics
+images/*.html linguist-generated=true
+
+# Explicitly classify exported macro files as VBA
+vba/*.bas linguist-language=VBA

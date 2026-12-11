@@ -8,187 +8,225 @@
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --paper: #f8fafc; --paper-2: #edf2f7; --ink: #1b365d; --muted: #4a5568;
-      --soft: #526074; --rule: rgba(27,54,93,0.14); --accent: #9b2c2c;
-      --accent-tint: rgba(155,44,44,0.07); --link: #2b6cb0;
-      --sans: 'Geist', system-ui, sans-serif; --serif: 'Instrument Serif', serif;
-      --mono: 'Geist Mono', ui-monospace, monospace;
+      --color-paper:   #121212;
+      --color-ink:     #f5f5f5;
+      --color-muted:   #a1a1aa;
+      --color-soft:    #71717a;
+      --color-accent:  #f08a59;
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
     }
+
     body {
-      min-height: 100vh; display: flex; align-items: center; justify-content: center;
-      padding: 3rem 2rem; background: var(--paper); color: var(--ink); font-family: var(--sans);
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
     }
-    .frame { width: 100%; max-width: 1200px; }
+
+    .frame { max-width: 1200px; width: 100%; }
     .diagram-container { width: 100%; overflow-x: auto; }
+
     .eyebrow {
-      margin-bottom: 0.5rem; color: var(--muted);
-      font: 500 0.66rem var(--mono); letter-spacing: 0.18em; text-transform: uppercase;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
     }
+
     h1 {
-      margin-bottom: 1.5rem; color: var(--ink);
-      font: 400 clamp(1.5rem, 2.4vw + 0.75rem, 2rem)/1.15 var(--serif); letter-spacing: -0.02em;
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
     }
-    svg { display: block; width: 100%; min-width: 728px; }
+
+    svg { width: 100%; min-width: 960px; display: block; }
     @media print {
       .diagram-container { overflow-x: visible; }
       svg { min-width: 0; }
     }
-    .step-number, .step-label, .lane-label, .role-text, .chip-text, .legend-label {
-      font-family: var(--mono); text-anchor: middle;
-    }
-    .step-number { fill: var(--ink); font-size: 7px; font-weight: 600; }
-    .step-label { fill: var(--muted); font-size: 7px; font-weight: 500; letter-spacing: 0.12em; }
-    .lane-label { fill: var(--muted); font-size: 8px; font-weight: 500; letter-spacing: 0.14em; }
-    .role-text { fill: var(--ink); font-size: 6px; font-weight: 600; }
-    .node-title { fill: var(--ink); font: 600 9px var(--sans); text-anchor: middle; }
-    .node-sub { fill: var(--muted); font: 400 6.5px var(--mono); text-anchor: middle; }
-    .node-tool { fill: var(--soft); font: 400 6.5px var(--mono); text-anchor: middle; }
-    .chip-text { fill: #ffffff; font-size: 5px; font-weight: 700; }
-    .focal-text { fill: var(--accent); }
-    .legend-label { fill: var(--muted); font-size: 7px; font-weight: 500; letter-spacing: 0.12em; text-anchor: end; }
-    .legend-text { fill: var(--muted); font: 400 7px var(--sans); }
   </style>
 </head>
 <body>
-  <main class="frame">
+  <div class="frame">
     <p class="eyebrow">Data flow · Automotive Manufacturing Planning</p>
     <h1>From raw case inputs to 64-item MRP execution</h1>
 
     <div class="diagram-container">
-      <svg viewBox="0 0 728 436" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="planning-data-flow-title planning-data-flow-desc">
-        <title id="planning-data-flow-title">Automotive manufacturing planning data flow</title>
-        <desc id="planning-data-flow-desc">Raw case inputs flow through Aggregate Planning, a focal 60/40 disaggregated Master Production Schedule, Rough-Cut Capacity Planning, and a VBA-assisted 64-item MRP BOM explosion.</desc>
+      <svg viewBox="0 0 960 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="planning-data-flow-title planning-data-flow-desc">
+        <title id="planning-data-flow-title">Automotive manufacturing planning pipeline</title>
+        <desc id="planning-data-flow-desc">Four-tier manufacturing planning flow from raw case inputs through Aggregate Planning, a focal 60/40 Master Production Schedule, Rough-Cut Capacity Planning, and a VBA-assisted 64-item MRP BOM explosion.</desc>
         <defs>
-          <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
-            <circle cx="11" cy="11" r="0.8" fill="rgba(27,54,93,0.10)"/>
-          </pattern>
-          <marker id="arr-muted" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
-            <path d="M0 0 L6 3 L0 6 Z" fill="#4a5568"/>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#a1a1aa"/>
           </marker>
-          <marker id="arr-accent" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
-            <path d="M0 0 L6 3 L0 6 Z" fill="#9b2c2c"/>
+          <marker id="arrow-bright" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#e4e4e7"/>
           </marker>
-          <marker id="arr-link" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
-            <path d="M0 0 L6 3 L0 6 Z" fill="#2b6cb0"/>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#f08a59"/>
+          </marker>
+          <marker id="arrow-soft" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#71717a"/>
           </marker>
         </defs>
 
-        <!-- Background & alternating lane bands -->
-        <rect width="728" height="436" fill="#f8fafc"/>
-        <rect width="728" height="436" fill="url(#dots)"/>
-        <rect x="0" y="36" width="728" height="80" fill="rgba(27,54,93,0.02)"/>
-        <rect x="0" y="196" width="728" height="80" fill="rgba(27,54,93,0.02)"/>
+        <!-- Matte dark minimalist ground -->
+        <rect width="960" height="460" fill="#121212"/>
 
-        <!-- Header and lane dividers -->
-        <line x1="0" y1="36" x2="728" y2="36" stroke="rgba(27,54,93,0.14)" stroke-width="0.8"/>
-        <line x1="0" y1="116" x2="728" y2="116" stroke="rgba(27,54,93,0.14)" stroke-width="0.8"/>
-        <line x1="0" y1="196" x2="728" y2="196" stroke="rgba(27,54,93,0.14)" stroke-width="0.8"/>
-        <line x1="0" y1="276" x2="728" y2="276" stroke="rgba(27,54,93,0.14)" stroke-width="0.8"/>
-        <line x1="0" y1="356" x2="728" y2="356" stroke="rgba(27,54,93,0.14)" stroke-width="0.8"/>
-        <line x1="140" y1="36" x2="140" y2="356" stroke="rgba(27,54,93,0.14)" stroke-width="0.8"/>
+        <!-- Subtle alternating lane bands -->
+        <rect x="0" y="44" width="960" height="92" fill="rgba(245,245,245,0.015)"/>
+        <rect x="0" y="228" width="960" height="92" fill="rgba(245,245,245,0.015)"/>
 
-        <!-- Pipeline step headers -->
+        <!-- Hairline lane dividers & left tier rail -->
+        <line x1="0" y1="44" x2="960" y2="44" stroke="rgba(245,245,245,0.10)" stroke-width="0.8"/>
+        <line x1="0" y1="136" x2="960" y2="136" stroke="rgba(245,245,245,0.08)" stroke-width="0.8"/>
+        <line x1="0" y1="228" x2="960" y2="228" stroke="rgba(245,245,245,0.08)" stroke-width="0.8"/>
+        <line x1="0" y1="320" x2="960" y2="320" stroke="rgba(245,245,245,0.08)" stroke-width="0.8"/>
+        <line x1="0" y1="412" x2="960" y2="412" stroke="rgba(245,245,245,0.10)" stroke-width="0.8"/>
+        <line x1="136" y1="44" x2="136" y2="412" stroke="rgba(245,245,245,0.10)" stroke-width="0.8"/>
+
+        <!-- Top step headers (crisp rectangular wireframe tags, no pill clutter) -->
         <g aria-label="Pipeline steps">
-          <rect x="180" y="6" width="32" height="16" rx="8" fill="rgba(27,54,93,0.12)"/><text x="196" y="14" dominant-baseline="central" class="step-number">01</text><text x="196" y="30" class="step-label">INPUTS</text>
-          <rect x="292" y="6" width="32" height="16" rx="8" fill="rgba(27,54,93,0.12)"/><text x="308" y="14" dominant-baseline="central" class="step-number">02</text><text x="308" y="30" class="step-label">OPTIMIZE</text>
-          <rect x="404" y="6" width="32" height="16" rx="8" fill="rgba(155,44,44,0.18)"/><text x="420" y="14" dominant-baseline="central" class="step-number focal-text">03</text><text x="420" y="30" class="step-label focal-text">SCHEDULE</text>
-          <rect x="516" y="6" width="32" height="16" rx="8" fill="rgba(27,54,93,0.12)"/><text x="532" y="14" dominant-baseline="central" class="step-number">04</text><text x="532" y="30" class="step-label">VALIDATE</text>
-          <rect x="628" y="6" width="32" height="16" rx="8" fill="rgba(27,54,93,0.12)"/><text x="644" y="14" dominant-baseline="central" class="step-number">05</text><text x="644" y="30" class="step-label">EXPLODE</text>
+          <rect x="200" y="8" width="32" height="14" rx="2" fill="transparent" stroke="rgba(245,245,245,0.22)" stroke-width="0.8"/>
+          <text x="216" y="15" dominant-baseline="central" fill="#a1a1aa" font-size="8" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">01</text>
+          <text x="216" y="34" fill="#71717a" font-size="8" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">INPUTS</text>
+
+          <rect x="360" y="8" width="32" height="14" rx="2" fill="transparent" stroke="rgba(245,245,245,0.22)" stroke-width="0.8"/>
+          <text x="376" y="15" dominant-baseline="central" fill="#a1a1aa" font-size="8" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">02</text>
+          <text x="376" y="34" fill="#71717a" font-size="8" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">OPTIMIZE</text>
+
+          <rect x="520" y="8" width="32" height="14" rx="2" fill="rgba(240,138,89,0.10)" stroke="#f08a59" stroke-width="0.9"/>
+          <text x="536" y="15" dominant-baseline="central" fill="#f08a59" font-size="8" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">03</text>
+          <text x="536" y="34" fill="#f08a59" font-size="8" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">SCHEDULE</text>
+
+          <rect x="680" y="8" width="32" height="14" rx="2" fill="transparent" stroke="rgba(245,245,245,0.22)" stroke-width="0.8"/>
+          <text x="696" y="15" dominant-baseline="central" fill="#a1a1aa" font-size="8" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">04</text>
+          <text x="696" y="34" fill="#71717a" font-size="8" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">VALIDATE</text>
+
+          <rect x="840" y="8" width="32" height="14" rx="2" fill="transparent" stroke="rgba(245,245,245,0.22)" stroke-width="0.8"/>
+          <text x="856" y="15" dominant-baseline="central" fill="#a1a1aa" font-size="8" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">05</text>
+          <text x="856" y="34" fill="#71717a" font-size="8" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">EXPLODE</text>
         </g>
 
-        <!-- Planning tier lane labels -->
+        <!-- Left planning tier labels -->
         <g aria-label="Planning tiers">
-          <text x="70" y="72" class="lane-label">CASE</text><text x="70" y="84" class="lane-label">INPUTS</text>
-          <text x="70" y="152" class="lane-label">AGGREGATE</text><text x="70" y="164" class="lane-label">PLANNING</text>
-          <text x="70" y="232" class="lane-label">MASTER</text><text x="70" y="244" class="lane-label">SCHEDULE</text>
-          <text x="70" y="312" class="lane-label">MATERIAL</text><text x="70" y="324" class="lane-label">EXECUTION</text>
+          <text x="68" y="84" fill="#71717a" font-size="8" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.16em">CASE</text>
+          <text x="68" y="98" fill="#71717a" font-size="8" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.16em">INPUTS</text>
+
+          <text x="68" y="176" fill="#71717a" font-size="8" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.16em">AGGREGATE</text>
+          <text x="68" y="190" fill="#71717a" font-size="8" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.16em">PLANNING</text>
+
+          <text x="68" y="268" fill="#71717a" font-size="8" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.16em">MASTER</text>
+          <text x="68" y="282" fill="#71717a" font-size="8" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.16em">SCHEDULE</text>
+
+          <text x="68" y="360" fill="#71717a" font-size="8" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.16em">MATERIAL</text>
+          <text x="68" y="374" fill="#71717a" font-size="8" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.16em">EXECUTION</text>
         </g>
 
-        <!-- Connectors emitted before all nodes (orthogonal single-bend r=8) -->
-        <path d="M246 76 H300 Q308 76 308 84 V124" fill="none" stroke="#4a5568" stroke-width="1" marker-end="url(#arr-muted)"/>
-        <path d="M358 156 H412 Q420 156 420 164 V204" fill="none" stroke="#9b2c2c" stroke-width="1.2" marker-end="url(#arr-accent)"/>
-        <path d="M470 236 H482" fill="none" stroke="#4a5568" stroke-width="1" marker-end="url(#arr-muted)"/>
-        <path d="M582 236 H636 Q644 236 644 244 V284" fill="none" stroke="#2b6cb0" stroke-width="1" marker-end="url(#arr-link)"/>
-        <path d="M582 316 H594" fill="none" stroke="#4a5568" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arr-muted)"/>
+        <!-- Connectors first (behind boxes, strictly orthogonal r=8 elbows, zero crossings) -->
+        <path d="M 288,88 H 368 Q 376,88 376,96 V 148" fill="none" stroke="#a1a1aa" stroke-width="1.1" marker-end="url(#arrow)"/>
+        <path d="M 448,180 H 528 Q 536,180 536,188 V 240" fill="none" stroke="#f08a59" stroke-width="1.3" marker-end="url(#arrow-accent)"/>
+        <line x1="608" y1="272" x2="624" y2="272" stroke="#a1a1aa" stroke-width="1.1" marker-end="url(#arrow)"/>
+        <path d="M 768,272 H 848 Q 856,272 856,280 V 332" fill="none" stroke="#e4e4e7" stroke-width="1.1" marker-end="url(#arrow-bright)"/>
+        <line x1="768" y1="364" x2="784" y2="364" stroke="#71717a" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow-soft)"/>
 
-        <!-- Single focal arrow label with opaque mask and 8px vertical gap above y=156 -->
-        <rect x="364" y="136" width="52" height="12" rx="2" fill="#f8fafc"/>
-        <text x="390" y="145" fill="#9b2c2c" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">60/40 MIX</text>
+        <!-- Arrow labels (opaque masks, 8px vertical gap above strokes, clear of all boxes) -->
+        <rect x="304" y="68" width="52" height="12" rx="2" fill="#121212"/>
+        <text x="330" y="77" fill="#a1a1aa" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">7 TABS</text>
+
+        <rect x="462" y="160" width="56" height="12" rx="2" fill="#121212"/>
+        <text x="490" y="169" fill="#f08a59" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">60/40 MIX</text>
+
+        <rect x="780" y="252" width="60" height="12" rx="2" fill="#121212"/>
+        <text x="810" y="261" fill="#e4e4e7" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">VALIDATED</text>
 
         <!-- Node 1: Case Inputs -> Raw Case Inputs -->
-        <rect x="146" y="44" width="100" height="64" rx="6" fill="#f8fafc" stroke="rgba(27,54,93,0.28)"/>
-        <rect x="150" y="48" width="18" height="10" rx="3" fill="rgba(27,54,93,0.12)"/><text x="159" y="55" class="role-text">DAT</text>
-        <text x="196" y="68" class="node-title">Raw Case Inputs</text>
-        <text x="196" y="80" class="node-sub">7 tabs · 4 SKUs</text>
-        <text x="196" y="92" class="node-tool">raw-case-inputs.xlsx</text>
-        <rect x="226" y="98" width="16" height="8" rx="3" fill="#5e7a9b"/><text x="234" y="104" class="chip-text">DB</text>
+        <rect x="144" y="56" width="144" height="68" rx="6" fill="#121212"/>
+        <rect x="144" y="56" width="144" height="68" rx="6" fill="rgba(245,245,245,0.03)" stroke="rgba(245,245,245,0.28)" stroke-width="1"/>
+        <rect x="152" y="64" width="32" height="12" rx="2" fill="transparent" stroke="rgba(245,245,245,0.22)" stroke-width="0.8"/>
+        <text x="168" y="70" dominant-baseline="central" fill="#a1a1aa" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">DATA</text>
+        <text x="216" y="92" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Raw Case Inputs</text>
+        <text x="216" y="105" fill="#a1a1aa" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">7 tabs · 4 SKUs</text>
+        <text x="216" y="117" fill="#71717a" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">raw-case-inputs.xlsx</text>
 
-        <!-- Node 2: Aggregate Planning -> 01 Aggregate Plan -->
-        <rect x="258" y="124" width="100" height="64" rx="6" fill="#f8fafc" stroke="rgba(27,54,93,0.28)"/>
-        <rect x="262" y="128" width="18" height="10" rx="3" fill="rgba(27,54,93,0.12)"/><text x="271" y="135" class="role-text">APP</text>
-        <text x="308" y="148" class="node-title">Aggregate Plan</text>
-        <text x="308" y="160" class="node-sub">Flex LP · $515k</text>
-        <text x="308" y="172" class="node-tool">01-aggregate-plan</text>
-        <rect x="262" y="178" width="16" height="8" rx="3" fill="#5e7a9b"/><text x="270" y="184" class="chip-text">DB</text>
-        <rect x="338" y="178" width="16" height="8" rx="3" fill="#b8915a"/><text x="346" y="184" class="chip-text">TB</text>
+        <!-- Node 2: Aggregate Planning -> Aggregate Plan -->
+        <rect x="304" y="148" width="144" height="68" rx="6" fill="#121212"/>
+        <rect x="304" y="148" width="144" height="68" rx="6" fill="rgba(245,245,245,0.03)" stroke="rgba(245,245,245,0.34)" stroke-width="1"/>
+        <rect x="312" y="156" width="28" height="12" rx="2" fill="transparent" stroke="rgba(245,245,245,0.25)" stroke-width="0.8"/>
+        <text x="326" y="162" dominant-baseline="central" fill="#a1a1aa" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">APP</text>
+        <text x="440" y="167" fill="rgba(245,245,245,0.14)" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">01</text>
+        <text x="376" y="184" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Aggregate Plan</text>
+        <text x="376" y="197" fill="#a1a1aa" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Flex LP · $515k</text>
+        <text x="376" y="209" fill="#71717a" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">01-aggregate-planning</text>
 
-        <!-- Node 3: Master Schedule -> 02 Master Schedule (FOCAL) -->
-        <rect x="370" y="204" width="100" height="64" rx="6" fill="#f8fafc"/>
-        <rect x="370" y="204" width="100" height="64" rx="6" fill="rgba(155,44,44,0.07)" stroke="#9b2c2c" stroke-width="1.2"/>
-        <rect x="374" y="208" width="18" height="10" rx="3" fill="rgba(155,44,44,0.18)"/><text x="383" y="215" class="role-text focal-text">MPS</text>
-        <text x="420" y="228" class="node-title">Master Schedule</text>
-        <text x="420" y="240" class="node-sub">4 SKUs · Nov build</text>
-        <text x="420" y="252" class="node-tool">02-mps · L4L · ATP</text>
-        <rect x="374" y="258" width="16" height="8" rx="3" fill="#b8915a"/><text x="382" y="264" class="chip-text">TB</text>
-        <rect x="450" y="258" width="16" height="8" rx="3" fill="#b8915a"/><text x="458" y="264" class="chip-text">TB</text>
+        <!-- Node 3: Master Schedule -> Master Schedule (FOCAL) -->
+        <rect x="464" y="240" width="144" height="68" rx="6" fill="#121212"/>
+        <rect x="464" y="240" width="144" height="68" rx="6" fill="rgba(240,138,89,0.07)" stroke="#f08a59" stroke-width="1.1"/>
+        <rect x="472" y="248" width="28" height="12" rx="2" fill="transparent" stroke="rgba(240,138,89,0.50)" stroke-width="0.8"/>
+        <text x="486" y="254" dominant-baseline="central" fill="#f08a59" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">MPS</text>
+        <text x="600" y="259" fill="rgba(240,138,89,0.35)" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">02</text>
+        <text x="536" y="276" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Master Schedule</text>
+        <text x="536" y="289" fill="#a1a1aa" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">4 SKUs · Nov build</text>
+        <text x="536" y="301" fill="#71717a" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">02-mps · L4L · ATP</text>
 
-        <!-- Node 4: Master Schedule -> 03 Rough-Cut Plan -->
-        <rect x="482" y="204" width="100" height="64" rx="6" fill="#f8fafc" stroke="rgba(27,54,93,0.28)"/>
-        <rect x="486" y="208" width="18" height="10" rx="3" fill="rgba(27,54,93,0.12)"/><text x="495" y="215" class="role-text">MPS</text>
-        <text x="532" y="228" class="node-title">Rough-Cut Plan</text>
-        <text x="532" y="240" class="node-sub">6 WC · bottlenecks</text>
-        <text x="532" y="252" class="node-tool">03-rccp · 6 OT days</text>
-        <rect x="486" y="258" width="16" height="8" rx="3" fill="#b8915a"/><text x="494" y="264" class="chip-text">TB</text>
-        <rect x="562" y="258" width="16" height="8" rx="3" fill="#9c6b50"/><text x="570" y="264" class="chip-text">FL</text>
+        <!-- Node 4: Master Schedule -> Rough-Cut Plan -->
+        <rect x="624" y="240" width="144" height="68" rx="6" fill="#121212"/>
+        <rect x="624" y="240" width="144" height="68" rx="6" fill="rgba(245,245,245,0.04)" stroke="rgba(245,245,245,0.40)" stroke-width="1"/>
+        <rect x="632" y="248" width="32" height="12" rx="2" fill="transparent" stroke="rgba(245,245,245,0.28)" stroke-width="0.8"/>
+        <text x="648" y="254" dominant-baseline="central" fill="#e4e4e7" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">RCCP</text>
+        <text x="760" y="259" fill="rgba(245,245,245,0.14)" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">03</text>
+        <text x="696" y="276" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Rough-Cut Plan</text>
+        <text x="696" y="289" fill="#a1a1aa" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">6 WC · bottlenecks</text>
+        <text x="696" y="301" fill="#71717a" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">03-rccp · 6 OT days</text>
 
         <!-- Node 5: Material Execution -> VBA Fill Macros -->
-        <rect x="482" y="284" width="100" height="64" rx="6" fill="#f8fafc" stroke="rgba(27,54,93,0.28)"/>
-        <rect x="486" y="288" width="18" height="10" rx="3" fill="rgba(27,54,93,0.12)"/><text x="495" y="295" class="role-text">MRP</text>
-        <text x="532" y="308" class="node-title">VBA Fill Macros</text>
-        <text x="532" y="320" class="node-sub">4 row-fill scripts</text>
-        <text x="532" y="332" class="node-tool">vba/Module1..4.bas</text>
-        <rect x="562" y="338" width="16" height="8" rx="3" fill="#9c6b50"/><text x="570" y="344" class="chip-text">FL</text>
+        <rect x="624" y="332" width="144" height="68" rx="6" fill="#121212"/>
+        <rect x="624" y="332" width="144" height="68" rx="6" fill="rgba(245,245,245,0.02)" stroke="rgba(245,245,245,0.22)" stroke-width="1" stroke-dasharray="4,3"/>
+        <rect x="632" y="340" width="28" height="12" rx="2" fill="transparent" stroke="rgba(245,245,245,0.20)" stroke-width="0.8"/>
+        <text x="646" y="346" dominant-baseline="central" fill="#a1a1aa" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">VBA</text>
+        <text x="696" y="368" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">VBA Fill Macros</text>
+        <text x="696" y="381" fill="#a1a1aa" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">4 row-fill scripts</text>
+        <text x="696" y="393" fill="#71717a" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">vba/Module1..4.bas</text>
 
-        <!-- Node 6: Material Execution -> 04 Material Plan -->
-        <rect x="594" y="284" width="100" height="64" rx="6" fill="#f8fafc" stroke="rgba(27,54,93,0.28)"/>
-        <rect x="598" y="288" width="18" height="10" rx="3" fill="rgba(27,54,93,0.12)"/><text x="607" y="295" class="role-text">MRP</text>
-        <text x="644" y="308" class="node-title">Material Plan</text>
-        <text x="644" y="320" class="node-sub">64-item 3-lvl BOM</text>
-        <text x="644" y="332" class="node-tool">04-mrp · MOQ · PAB</text>
-        <rect x="598" y="338" width="16" height="8" rx="3" fill="#b8915a"/><text x="606" y="344" class="chip-text">TB</text>
-        <rect x="674" y="338" width="16" height="8" rx="3" fill="#9c6b50"/><text x="682" y="344" class="chip-text">FL</text>
+        <!-- Node 6: Material Execution -> Material Plan -->
+        <rect x="784" y="332" width="144" height="68" rx="6" fill="#121212"/>
+        <rect x="784" y="332" width="144" height="68" rx="6" fill="rgba(245,245,245,0.04)" stroke="rgba(245,245,245,0.42)" stroke-width="1"/>
+        <rect x="792" y="340" width="28" height="12" rx="2" fill="transparent" stroke="rgba(245,245,245,0.28)" stroke-width="0.8"/>
+        <text x="806" y="346" dominant-baseline="central" fill="#e4e4e7" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">MRP</text>
+        <text x="920" y="351" fill="rgba(245,245,245,0.14)" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">04</text>
+        <text x="856" y="368" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Material Plan</text>
+        <text x="856" y="381" fill="#a1a1aa" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">64-item 3-lvl BOM</text>
+        <text x="856" y="393" fill="#71717a" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">04-mrp · MOQ · PAB</text>
 
-        <!-- Legend: 3 horizontal strips (y=356..436) -->
-        <text x="164" y="374" class="legend-label">STEPS</text>
-        <rect x="180" y="366" width="24" height="12" rx="6" fill="rgba(27,54,93,0.12)"/><text x="192" y="372" dominant-baseline="central" class="step-number">01</text><text x="210" y="374" class="legend-text">Inputs</text>
-        <rect x="264" y="366" width="24" height="12" rx="6" fill="rgba(27,54,93,0.12)"/><text x="276" y="372" dominant-baseline="central" class="step-number">02</text><text x="294" y="374" class="legend-text">Optimize</text>
-        <rect x="364" y="366" width="24" height="12" rx="6" fill="rgba(155,44,44,0.18)"/><text x="376" y="372" dominant-baseline="central" class="step-number focal-text">03</text><text x="394" y="374" class="legend-text">Schedule</text>
-        <rect x="468" y="366" width="24" height="12" rx="6" fill="rgba(27,54,93,0.12)"/><text x="480" y="372" dominant-baseline="central" class="step-number">04</text><text x="498" y="374" class="legend-text">Validate</text>
-        <rect x="568" y="366" width="24" height="12" rx="6" fill="rgba(27,54,93,0.12)"/><text x="580" y="372" dominant-baseline="central" class="step-number">05</text><text x="598" y="374" class="legend-text">Explode</text>
+        <!-- Minimalist single-row legend strip -->
+        <text x="36" y="438" fill="#71717a" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">LEGEND</text>
 
-        <text x="164" y="395" class="legend-label">DATA TYPE</text>
-        <rect x="180" y="388" width="16" height="8" rx="3" fill="#5e7a9b"/><text x="188" y="394" class="chip-text">DB</text><text x="202" y="395" class="legend-text">Raw workbook</text>
-        <rect x="284" y="388" width="16" height="8" rx="3" fill="#b8915a"/><text x="292" y="394" class="chip-text">TB</text><text x="306" y="395" class="legend-text">Planning table</text>
-        <rect x="388" y="388" width="16" height="8" rx="3" fill="#9c6b50"/><text x="396" y="394" class="chip-text">FL</text><text x="410" y="395" class="legend-text">Report / macro</text>
-        <text x="492" y="395" class="legend-text">left chip = input · right chip = output</text>
+        <line x1="144" y1="435" x2="172" y2="435" stroke="#a1a1aa" stroke-width="1.1" marker-end="url(#arrow)"/>
+        <text x="180" y="438" fill="#a1a1aa" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Standard handoff</text>
 
-        <text x="164" y="417" class="legend-label">FLOW</text>
-        <line x1="180" y1="414" x2="204" y2="414" stroke="#4a5568" marker-end="url(#arr-muted)"/><text x="212" y="417" class="legend-text">Standard handoff</text>
-        <line x1="312" y1="414" x2="336" y2="414" stroke="#9b2c2c" stroke-width="1.2" marker-end="url(#arr-accent)"/><text x="344" y="417" class="legend-text">Focal disaggregation</text>
-        <line x1="452" y1="414" x2="476" y2="414" stroke="#2b6cb0" marker-end="url(#arr-link)"/><text x="484" y="417" class="legend-text">Validated schedule</text>
-        <line x1="584" y1="414" x2="608" y2="414" stroke="#4a5568" stroke-dasharray="4,3" marker-end="url(#arr-muted)"/><text x="616" y="417" class="legend-text">Macro helper</text>
+        <line x1="308" y1="435" x2="336" y2="435" stroke="#f08a59" stroke-width="1.3" marker-end="url(#arrow-accent)"/>
+        <text x="344" y="438" fill="#a1a1aa" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Focal disaggregation (MPS)</text>
+
+        <line x1="516" y1="435" x2="544" y2="435" stroke="#e4e4e7" stroke-width="1.1" marker-end="url(#arrow-bright)"/>
+        <text x="552" y="438" fill="#a1a1aa" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Validated schedule</text>
+
+        <line x1="684" y1="435" x2="712" y2="435" stroke="#71717a" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow-soft)"/>
+        <text x="720" y="438" fill="#a1a1aa" font-size="8.5" font-family="'Geist', system-ui, sans-serif">VBA macro helper</text>
       </svg>
     </div>
-  </main>
+  </div>
 </body>
 </html>
